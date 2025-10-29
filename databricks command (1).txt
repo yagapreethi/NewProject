@@ -1,0 +1,95 @@
+Here is a list of some of the Databricks magic commands:
+
+%run: runs a Python file or a notebook.
+%sh: executes shell commands on the cluster nodes.
+%fs: allows you to interact with the Databricks file system.
+%sql: allows you to run SQL queries.
+%scala: switches the notebook context to Scala.
+%python: switches the notebook context to Python.
+%md: allows you to write markdown text.
+%r: switches the notebook context to R.
+%lsmagic: lists all the available magic commands.
+%jobs: lists all the running jobs.
+%config: allows you to set configuration options for the notebook.
+%reload: reloads the contents of a module.
+%pip: allows you to install Python packages.
+%load: loads the contents of a file into a cell.
+%matplotlib: sets up the matplotlib backend.
+%who: lists all the variables in the current scope.
+%env: allows you to set environment variables
+
+databricks commands
+
+dbutils.help
+dbutils.fs.help
+dbutils.fs.ls
+dbutils.fs.help("ls")
+display(dbutils.fs.ls("/"))
+display(dbutils.fs.ls("/FileStore"))
+dbutils.fs.help("mkdirs")
+display(dbutils.fs.ls("/samp"))
+dbutils.fs.mkdirs("/tsetbricks")
+dbutils.fs.mkdirs("/tsetbricks/ler")
+display(dbutils.fs.ls("/tsetbricks"))
+dbutils.fs.mkdirs("/data/master")
+dbutils.fs.help("cp")
+display(dbutils.fs.ls("/data"))
+dbutils.fs.help("cp")
+dbutils.fs.cp("/FileStore/tables/test.txt","/data")
+display(dbutils.fs.ls("/data"))
+dbutils.fs.help("mv")
+display(dbutils.fs.ls("FileStore/tables/"))
+display(dbutils.fs.ls("FileStore"))
+dbutils.fs.mv("/FileStore/tables/test.txt", "/FileStore/")
+dbutils.fs.help("rm")
+display(dbutils.fs.ls("FileStore/"))
+dbutils.fs.rm("FileStore/test.txt")
+dbutils.fs.rm("/data/", recurse=true)
+
+TO read spark file with file format
+df = spark.read.option("header",True) \
+     .csv("/path/name.csv")
+TO mutiple file in csv
+df = spark.read.csv("path/name1.csv,path/name.csv,path/name3.csv")
+
+topics
+– SparkSession
+– SparkContext
+– Parallelize
+– Read text file
+– Read CSV
+– Create RDD
+– Actions
+– Pair Functions
+– Repartition and Coalesce
+– Shuffle Partitions
+– Cache vs Persist
+– Persistance Storage Levels
+– Broadcast Variables
+– Accumulator Variables
+– Convert RDD to DataFrame
+
+– createDataFrame()
+– where() & filter()
+– withColumn()
+– withColumnRenamed()
+– drop()
+– distinct()
+– groupBy()
+– join()
+– map() vs mapPartitions()
+– foreach() vs foreachPartition()
+– pivot()
+– union()
+– collect()
+– cache() & persist()
+– udf()
+Spark SQL StructType & StructField
+
+Spark SQL String Functions
+Spark SQL Date and Timestamp Functions
+Spark SQL Map Functions
+Spark SQL Sort Functions
+Spark SQL Aggregate Functions
+Spark SQL Window Functions
+Spark SQL JSON Functions
